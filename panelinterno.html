@@ -128,7 +128,9 @@
   .cm-empty { font-size:12.5px; color:var(--ink-faint); font-weight:600; padding:4px 0 14px; }
 
   /* ===== Punto Kuale roadmap ===== */
-  .pk-intro { margin:22px 0 26px; }
+  .pk-updated-row { display:flex; align-items:center; gap:8px; font-size:12px; font-weight:600; color:var(--ink-faint); margin:22px 0 18px; }
+  .pk-updated-row strong { color:var(--ink-soft); font-weight:800; }
+  .pk-updated-dot { width:7px; height:7px; border-radius:50%; background:var(--green); flex-shrink:0; }
   .pk-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(280px,1fr)); gap:14px; }
   .pk-card { border:1.5px solid var(--line); border-radius:14px; padding:20px 20px 18px; background:var(--paper); }
   .pk-card-head { display:flex; align-items:flex-start; justify-content:space-between; gap:10px; margin-bottom:10px; }
@@ -241,8 +243,9 @@
 
     <!-- ===== SECCIÓN: AVANCE DE MÓDULOS PUNTO KUALE ===== -->
     <div class="section-page" id="section-pk">
-      <div class="notice pk-intro" style="border-left:3px solid var(--green); background:var(--paper-soft); border:1px solid var(--line); border-radius:0 8px 8px 0; padding:14px 18px; font-size:12.5px; color:var(--ink-soft); font-weight:600; line-height:1.6;">
-        Datos de avance capturados manualmente por el equipo de coordinación — todavía sin conexión en vivo a Notion/Odoo. Actualízalos conforme cambie el estatus de cada módulo.
+      <div class="pk-updated-row">
+        <span class="pk-updated-dot"></span>
+        Última fecha de actualización: <strong id="pk-last-updated"></strong>
       </div>
       <div class="pk-grid" id="pk-grid"></div>
     </div>
@@ -369,7 +372,12 @@ function seedRequests() {
   ];
 }
 
-/* ===== Punto Kuale — avance de módulos (estático, editar a mano) ===== */
+/* ===== Punto Kuale — avance de módulos (estático, editar a mano) =====
+   PK_LAST_UPDATED se actualiza a mano cada vez que se edita el array
+   MODULES de abajo — es la fecha en que alguien del equipo revisó y
+   confirmó el avance, no la fecha de hoy. */
+const PK_LAST_UPDATED = '17 ago 2026';
+
 const MODULES = [
   { name:'Reclutamiento', status:'desarrollo', progress:45, desc:'En desarrollo activo. Plantillas de email en revisión con La Gente Es Primero.', due:'Meta: 1 jun 2026' },
   { name:'Contabilidad', status:'pendiente', progress:0, desc:'Sin iniciar. Pendiente de priorización tras cierre de Reclutamiento.', due:'Sin fecha definida' },
@@ -385,6 +393,7 @@ const MODULE_STATUS_LABEL = {
 };
 
 function renderModules() {
+  document.getElementById('pk-last-updated').textContent = PK_LAST_UPDATED;
   const grid = document.getElementById('pk-grid');
   grid.innerHTML = MODULES.map(m => `
     <div class="pk-card">
